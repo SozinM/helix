@@ -21,6 +21,7 @@ pub mod signing;
 pub mod simulator;
 pub mod slot_info;
 pub mod task;
+pub mod timing_games;
 pub mod traces;
 pub mod tx_sink;
 pub mod utils;

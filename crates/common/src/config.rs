@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use teloxide::types::ChatId;
 use tracing::error;
 
-use crate::{BuilderInfo, ValidatorPreferences, api::*};
+use crate::{BuilderInfo, ValidatorPreferences, api::*, timing_games::TimingGameConfig};
 
 static mut LOCAL_DEV: bool = false;
 
@@ -56,6 +56,9 @@ pub struct RelayConfig {
     /// Configuration for the websocket header stream.
     #[serde(default)]
     pub header_stream: HeaderStreamConfig,
+    /// How long `getHeader` is held before it is answered.
+    #[serde(default)]
+    pub timing_games: TimingGameConfig,
     pub primev_config: Option<PrimevConfig>,
     #[serde(alias = "discord_webhook_url")]
     pub alert_webhook_url: Option<Url>,
@@ -164,6 +167,7 @@ impl RelayConfig {
             get_payload_v1_response_buffer_ms: Default::default(),
             block_merging_config: Default::default(),
             header_stream: Default::default(),
+            timing_games: Default::default(),
             primev_config: Default::default(),
             alert_webhook_url: Default::default(),
             alerts_config: Default::default(),

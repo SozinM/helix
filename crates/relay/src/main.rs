@@ -14,13 +14,13 @@ use flux_utils::SharedVector;
 use helix_common::{
     RelayConfig,
     alerts::AlertManager,
-    api_provider::DefaultApiProvider,
     beacon::{create_beacon_client, load_chain_info},
     expect_env_var, load_config, load_keypair,
     local_cache::LocalCache,
     metrics::start_metrics_server,
     signing::RelaySigningContext,
     task::{block_on, init_runtime},
+    timing_games::TimingGamesApiProvider,
     utils::{init_panic_hook, init_tracing_log, install_default_crypto_provider, utcnow_ns},
 };
 use helix_operator::spawn_operator_connection;
@@ -50,7 +50,7 @@ const MAX_SUBMISSIONS_PER_SLOT: usize = 10_000;
 struct ApiProd;
 
 impl Api for ApiProd {
-    type ApiProvider = DefaultApiProvider;
+    type ApiProvider = TimingGamesApiProvider;
 }
 
 /// Marks this relay generation after the queues exist. The standalone data
@@ -259,7 +259,7 @@ async fn run(
         let proposer_registered =
             spine.spine.standalone_producer_for(TileName::from_str_truncate("ProposerApi"));
 
-        let api_provider = Arc::new(DefaultApiProvider {});
+        let api_provider = Arc::new(TimingGamesApiProvider::new(config.timing_games.clone()));
         let proposer_api = Arc::new(ProposerApi::<ApiProd>::new(
             local_cache.clone(),
             db_handle.clone(),

@@ -55,6 +55,13 @@ target_get_payload_propagation_duration_ms: 0
 get_payload_v1_response_buffer_ms: 800
 # Maximum per-IP get_header frequency that permits payload sharing with operator peers.
 ip_frequency_threshold: 0.2
+# getHeader is held until the client's X-Timeout-Ms deadline (from Date-Milliseconds), less the
+# round trip, and never past latest_header_delay_ms_in_slot.
+timing_games:
+  max_header_delay_ms: 650
+  latest_header_delay_ms_in_slot: 2000
+  default_client_latency_ms: 150
+  reply_margin_ms: 5
 primev_config: null
 # Slack (hooks.slack.com) or Discord webhook for panic and failsafe alerts.
 alert_webhook_url: null
